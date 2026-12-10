@@ -110,8 +110,8 @@ exMonthly("cht097","2026-12","2027-09",7,"中華電信0975679993",199,"每期$19
  exMonthly("twm096phone","2026-12","2030-05",18,"台灣大哥大0966363517",1599,"電話每期$1,599｜合約至2030/05/21","電信");
 exMonthly("netflix","2026-12","2027-02",18,"Netflix",420,"每期$420｜至2027/02","電信");
 exMonthly("cathay-premium","2026-12","2039-12",8,"國泰人壽保費",1264,"每月 8 日","保費");
-exMonthly("star-interest","2026-12","2039-12",6,"星｜每月最低利息",1000,"本金 $10,000；若未還本金，每月最低繳利息 $1,000（不抵本金）","利息");
-exMonthly("starstar-interest","2026-12","2039-12",13,"星星｜每月最低利息",1400,"本金 $20,000；若未還本金，每月最低繳利息 $1,400（不抵本金）","利息");
+exMonthly("star-interest","2026-12","2039-12",6,"星｜每月最低利息",1400,"本金 $10,000；若未還本金，每月最低繳利息 $1,400（不抵本金）","利息");
+exMonthly("starstar-interest","2026-12","2039-12",13,"星星｜每月最低利息",1000,"本金 $20,000；若未還本金，每月最低繳利息 $1,000（不抵本金）","利息");
 EXTRA.sort((a,b)=>a.d.localeCompare(b.d)||a.name.localeCompare(b.name));
 function extraBalance(){const logs=extraLogs.xiamu||[];return Math.max(0,40000-logs.reduce((t,x)=>t+x.a,0));}
 function extraView(){
