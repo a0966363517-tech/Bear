@@ -82,7 +82,7 @@ if(!paid)paid=Object.assign({},SEED);
 function save(){try{localStorage.setItem("paid_v1",JSON.stringify(paid));localStorage.setItem("up_v1",JSON.stringify(up));localStorage.setItem("extra_paid_v1",JSON.stringify(extraPaid));localStorage.setItem("extra_logs_v1",JSON.stringify(extraLogs));localStorage.setItem("extra_notified_v1",JSON.stringify(extraNotified));localStorage.setItem("extra_notify_v1",notifyOn?"1":"0")}catch(e){}if(dbDoc)dbDoc.set({paid:paid,up:up,extraPaid:extraPaid,extraLogs:extraLogs,extraNotified:extraNotified,notifyOn:notifyOn}).catch(()=>{});}
 (async()=>{try{const c=await claude.use("db"),u=await claude.use("user");if(!c||!u)return;const id=await u.id();if(!id)return;
 dbDoc=c.collection("data/users/"+id).doc("paid");const s=await dbDoc.get();
-if(s.exists&&s.data().paid){paid=s.data().paid;up=s.data().up||up;extraPaid=s.data().extraPaid||extraPaid;extraLogs=s.data().extraLogs||extraLogs;extraNotified=s.data().extraNotified||extraNotified;notifyOn=!!s.data().notifyOn;render();}else save();}catch(e){}})();
+if(s.exists&&s.data().paid){paid=s.data().paid;up=s.data().up||up;extraPaid=s.data().extraPaid||extraPaid;extraLogs=s.data().extraLogs||extraLogs;extraNotified=s.data().extraNotified||extraNotified;notifyOn=!!s.data().notifyOn;render();fixPaid();save();render();}else save();}catch(e){}})();
 const isP=r=>r.h||!!paid[r.k];
 const sum=a=>a.reduce((t,r)=>t+r.a,0);
 let UNS=1155467;const UTOT=1155467;const START="2026-12-01";
@@ -99,7 +99,7 @@ function exMonthly(prefix,start,end,day,name,a,detail="",group="每月固定"){
  const [sy,sm]=start.split("-").map(Number),[ey,em]=end.split("-").map(Number);let y=sy,m=sm;
  while(y<ey||(y===ey&&m<=em)){
   const last=new Date(Date.UTC(y,m,0)).getUTCDate(),dd=Math.min(day,last),d=y+"-"+String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
-  if(d>=TODAY)exAdd(prefix+"-"+d,d,name,a,detail,group);
+  exAdd(prefix+"-"+d,d,name,a,detail,group);
   m++;if(m>12){m=1;y++;}
  }
 }
@@ -113,6 +113,14 @@ exMonthly("cathay-premium","2026-12","2039-12",8,"國泰人壽保費",1264,"每�
 exMonthly("star-interest","2026-12","2039-12",6,"星｜每月最低利息",1400,"本金 $10,000；若未還本金，每月最低繳利息 $1,400（不抵本金）","利息");
 exMonthly("starstar-interest","2026-12","2039-12",13,"星星｜每月最低利息",1000,"本金 $20,000；若未還本金，每月最低繳利息 $1,000（不抵本金）","利息");
 EXTRA.sort((a,b)=>a.d.localeCompare(b.d)||a.name.localeCompare(b.name));
+ function  fixPaid(){for(const
+                         k
+                         in
+                         extraPaid){const
+  x=EXTRA.find(e=>e.id===k);if(!x||extraPaid[k]>=x.d)continue;const
+  p=EXTRA.filter(e=>e.id.startsWith(k.slice(0,-11))&&e.d<x.d).sort((a,b)=>b.d.localeCompare(a.d))[0];if(p&&p.d<=extraPaid[k]&&!extraPaid[p.id]){extraPaid[p.id]=extraPaid[k];delete
+  extraPaid[k];}}}
+ fixPaid();save();
 function extraBalance(){const logs=extraLogs.xiamu||[];return Math.max(0,40000-logs.reduce((t,x)=>t+x.a,0));}
 function extraView(){
  let h='<div class="extra-note"><b>額外繳款提醒</b><br>以下課程、電話費與保費只做繳款追蹤，不列入負債總額。星、星星的本金另列在「未約定」，此處只提醒每月利息。</div>';
